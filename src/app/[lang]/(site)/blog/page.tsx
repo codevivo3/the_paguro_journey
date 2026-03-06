@@ -105,7 +105,7 @@ export default async function BlogPage({ params }: PageProps) {
 
   return (
     <main className='px-6 pb-16 pt-24'>
-      <div className='mx-auto max-w-5xl space-y-10'>
+      <div className='mx-auto max-w-4xl space-y-10'>
         <header className='space-y-3'>
           <h1 className='t-page-title'>{pageTitle}</h1>
           <p className='t-page-subtitle'>{pageSubtitle}</p>
@@ -119,7 +119,7 @@ export default async function BlogPage({ params }: PageProps) {
             </span>
           </div>
 
-          <Masonry>
+          <Masonry className='columns-1 space-y-6 md:columns-2 lg:columns-3 [column-gap:1.5rem]'>
             {posts.map((post, index) => {
               // Resolve Sanity image to URL (if present)
               const coverSrc = post.coverImage && hasSanityAsset(post.coverImage)
@@ -129,15 +129,21 @@ export default async function BlogPage({ params }: PageProps) {
               // We can’t know orientation from Sanity without storing it,
               // so keep your rhythm layout (same feel as before).
               const mediaAspect =
-                index % 5 === 0
-                  ? 'aspect-[4/5]'
-                  : index % 3 === 0
-                    ? 'aspect-[3/4]'
-                    : 'aspect-video';
+                index % 3 === 0
+                  ? 'aspect-[4/3]'
+                  : index % 3 === 1
+                    ? 'aspect-square'
+                    : 'aspect-[3/4]';
 
               const resolvedTitle =
                 pickLang(lang, post.titleIt ?? undefined, post.titleEn ?? undefined) ??
                 post.title;
+
+              const resolvedSubtitle = pickLang(
+                lang,
+                post.subtitleIt ?? undefined,
+                post.subtitleEn ?? undefined,
+              );
 
               const resolvedExcerpt =
                 pickLang(lang, post.excerptIt ?? undefined, post.excerptEn ?? undefined) ??
@@ -153,6 +159,7 @@ export default async function BlogPage({ params }: PageProps) {
                     title={resolvedTitle}
                     titleIt={post.titleIt}
                     titleEn={post.titleEn}
+                    subtitle={resolvedSubtitle}
                     excerpt={resolvedExcerpt}
                     excerptIt={post.excerptIt}
                     excerptEn={post.excerptEn}

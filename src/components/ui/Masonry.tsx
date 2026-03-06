@@ -24,7 +24,7 @@ type MasonryProps = {
  */
 export function Masonry({
   children,
-  className = 'columns-1 gap-6 space-y-6 md:columns-2 lg:columns-3',
+  className = 'columns-1 space-y-6 md:columns-2 lg:columns-3 [column-gap:1rem]',
 }: MasonryProps) {
   return <div className={className}>{children}</div>;
 }

@@ -79,38 +79,91 @@ type InlineImageBlock = {
   caption?: string;
 };
 
+type ImageDimensions = { width: number; height: number };
+
+function getDimensionsFromRef(ref?: string) {
+  if (!ref) return null;
+  const match = ref.match(/-(\d+)x(\d+)-/);
+  if (!match) return null;
+  return {
+    width: Number(match[1]),
+    height: Number(match[2]),
+  };
+}
+
+type InlineImageWithMeta = InlineImageBlock & {
+  asset?: {
+    metadata?: {
+      dimensions?: ImageDimensions;
+    };
+  };
+};
+
+function BlogPortableImage({
+  value,
+  index,
+}: {
+  value: InlineImageWithMeta;
+  index: number;
+}) {
+  if (!value?.asset) return null;
+
+  const ref = (value.asset as { _ref?: string } | undefined)?._ref;
+  const refDimensions = getDimensionsFromRef(ref);
+  const dimensions = value.asset?.metadata?.dimensions ?? refDimensions;
+  const isPortrait = Boolean(
+    dimensions && dimensions.height > dimensions.width,
+  );
+
+  const side = index % 2 === 0 ? 'left' : 'right';
+
+  const portraitFigureClassName =
+    side === 'left'
+      ? 'float-none w-full mt-4 mb-6 clear-both lg:float-left lg:mr-8 lg:w-auto'
+      : 'float-none w-full mt-4 mb-6 clear-both lg:float-right lg:ml-8 lg:w-auto';
+
+  const portraitImageClassName =
+    'w-full max-h-none lg:w-auto lg:max-h-[55vh] lg:max-w-[420px] object-contain rounded-sm';
+
+  const landscapeFigureClassName = 'mt-6 mb-10';
+  const landscapeImageClassName = 'w-full rounded-sm object-cover';
+
+  const src = urlFor(value)
+    .width(1600)
+    .fit('max')
+    .url();
+
+  const alt = (value.alt ?? '').trim();
+  const caption = (value.caption ?? '').trim();
+
+  return (
+    <figure className={isPortrait ? portraitFigureClassName : landscapeFigureClassName}>
+      <Image
+        src={src}
+        width={dimensions?.width ?? 1600}
+        height={dimensions?.height ?? 900}
+        alt={alt || ''}
+        className={isPortrait ? portraitImageClassName : landscapeImageClassName}
+        loading='lazy'
+      />
+      {caption ? (
+        <p className='mt-2 text-xs opacity-50 italic'>{caption}</p>
+      ) : null}
+    </figure>
+  );
+}
+
 const portableTextComponents = (lang: Lang): PortableTextComponents => {
   const t = ptLabels(lang);
+  let imageIndex = 0;
 
   return {
     types: {
       image: ({ value }) => {
-        const v = value as InlineImageBlock;
-        if (!v?.asset) return null;
-
-        const src = urlFor(v)
-          .width(1600)
-          .fit('max')
-          .url();
-
-        const alt = (v.alt ?? '').trim();
-        const caption = (v.caption ?? '').trim();
-
-        return (
-          <div className='my-8'>
-            <Image
-              src={src}
-              width={1600}
-              height={900}
-              alt={alt || ''}
-              className='w-full rounded-sm'
-              loading='lazy'
-            />
-            {caption ? (
-              <p className='mt-2 text-xs opacity-50 italic'>{caption}</p>
-            ) : null}
-          </div>
-        );
+        const v = value as InlineImageWithMeta;
+        const currentIndex = imageIndex;
+        imageIndex += 1;
+        return <BlogPortableImage value={v} index={currentIndex} />;
       },
       // When you dereference `content[]` refs in GROQ, media blocks will arrive as full `mediaItem` objects.
       mediaItem: ({ value }) => {
@@ -313,6 +366,8 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const title = post.title ?? pickLang(effectiveLang, post.titleIt, post.titleEn) ?? post.titleIt;
+  const subtitle =
+    post.subtitle ?? pickLang(effectiveLang, post.subtitleIt, post.subtitleEn);
   const excerpt = post.excerpt ?? pickLang(effectiveLang, post.excerptIt, post.excerptEn);
   const content = post.content ?? pickLang(effectiveLang, post.contentIt, post.contentEn);
 
@@ -321,7 +376,7 @@ export default async function BlogPostPage({
   return (
     <PageShell className='pb-16 pt-24'>
       <article>
-        <ArticleHeader title={title} date={post.publishedAt} />
+        <ArticleHeader title={title} subtitle={subtitle ?? undefined} date={post.publishedAt} />
 
         <CoverMedia src={cover ?? undefined} alt={title} priority />
 

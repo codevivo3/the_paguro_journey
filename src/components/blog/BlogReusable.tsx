@@ -54,11 +54,13 @@ export function Prose({
 
 export function ArticleHeader({
   title,
+  subtitle,
   date,
   eyebrow,
   className,
 }: {
   title: string;
+  subtitle?: string;
   date?: string;
   eyebrow?: string;
   className?: string;
@@ -68,6 +70,8 @@ export function ArticleHeader({
       {eyebrow && <p className='t-meta uppercase tracking-wide'>{eyebrow}</p>}
 
       <h1 className='t-page-title'>{title}</h1>
+
+      {subtitle && <p className='t-page-subtitle'>{subtitle}</p>}
       
       {date && (
         <time dateTime={date} className='t-meta block mb-2'>

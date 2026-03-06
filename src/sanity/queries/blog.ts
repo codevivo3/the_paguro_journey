@@ -13,6 +13,8 @@ export type BlogPostForIndex = {
   /** Explicit EN/IT fields for blog cards */
   titleIt?: string | null;
   titleEn?: string | null;
+  subtitleIt?: string | null;
+  subtitleEn?: string | null;
   excerptIt?: string | null;
   excerptEn?: string | null;
 
@@ -29,6 +31,8 @@ const BLOG_INDEX_QUERY = /* groq */ `
 
     titleIt,
     titleEn,
+    subtitleIt,
+    subtitleEn,
     excerptIt,
     excerptEn,
 

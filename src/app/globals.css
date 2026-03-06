@@ -278,6 +278,11 @@ body {
 
   /* Mask helper */
   .mask-fade {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
     mask-image: linear-gradient(
       to bottom,
       rgba(0, 0, 0, 1) 0%,
