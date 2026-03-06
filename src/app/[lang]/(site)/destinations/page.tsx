@@ -402,7 +402,7 @@ export default async function DestinationsPage({
 
   return (
     <main className='px-6 pt-24'>
-      <div className='mx-auto max-w-5xl space-y-10'>
+      <div className='mx-auto max-w-4xl space-y-10'>
         {/* Header */}
         <header className='space-y-3'>
           <h1 className='t-page-title'>
@@ -456,7 +456,7 @@ export default async function DestinationsPage({
               </p>
             </div>
           ) : (
-            <Masonry className='columns-1 gap-6 space-y-6 md:columns-2 lg:columns-3'>
+            <Masonry className='columns-1 space-y-6 md:columns-2 lg:columns-3 [column-gap:1.5rem]'>
               {filteredDestinations.map((d, i) => {
                 const gallery = getGalleryImagesByCountry(d.slug);
                 const localCover = gallery[0];
@@ -503,11 +503,12 @@ export default async function DestinationsPage({
                       count={d.count ?? 0}
                       coverSrc={coverSrc}
                       mediaAspect={mediaAspect}
-
                       // Option A: Sanity-aware cover props (lock + focal point)
                       coverImage={d.coverImage ?? undefined}
                       coverLockOrientation={d.coverLockOrientation ?? undefined}
-                      coverOrientationEffective={d.coverOrientationEffective ?? undefined}
+                      coverOrientationEffective={
+                        d.coverOrientationEffective ?? undefined
+                      }
                       coverHotspot={d.coverHotspot ?? null}
                       coverCrop={d.coverCrop ?? null}
                     />

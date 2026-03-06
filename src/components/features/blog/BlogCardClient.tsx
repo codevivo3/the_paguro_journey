@@ -29,6 +29,8 @@ type BlogCardClientProps = {
   titleEn?: string | null;
   /** Optional short excerpt */
   excerpt?: string;
+  /** Optional subtitle */
+  subtitle?: string;
   /** Optional bilingual excerpt fields (if provided, can override empty `excerpt`) */
   excerptIt?: string | null;
   excerptEn?: string | null;
@@ -58,6 +60,7 @@ export default function BlogCardClient({
   title,
   titleIt,
   titleEn,
+  subtitle,
   excerpt,
   excerptIt,
   excerptEn,
@@ -96,72 +99,84 @@ export default function BlogCardClient({
     pickLang(effectiveLang, excerptIt ?? undefined, excerptEn ?? undefined);
 
   return (
-    <Card>
-      {/* Media */}
-      <Link
-        href={href}
-        aria-label={ariaLabel ?? t.openAria(resolvedTitle)}
-        className='block'
-      >
-        <CardMedia className={`${mediaAspect} relative`}>
-          <MediaImage
-            src={coverSrc}
-            alt={resolvedTitle}
-            fill
-            sizes='(max-width: 1024px) 100vw, 33vw'
-            className='object-cover transition-transform duration-300 hover:scale-[1.02]'
-            onLoaded={() => setReady(true)}
-          />
-        </CardMedia>
-      </Link>
+    <div className='w-full max-w-[340px] mx-auto'>
+      <Card>
+        {/* Media */}
+        <Link
+          href={href}
+          aria-label={ariaLabel ?? t.openAria(resolvedTitle)}
+          className='block'
+        >
+          <CardMedia className={`${mediaAspect} relative`}>
+            <MediaImage
+              src={coverSrc}
+              alt={resolvedTitle}
+              fill
+              sizes='(max-width: 1024px) 100vw, 33vw'
+              className='object-cover transition-transform duration-300 hover:scale-[1.02]'
+              onLoaded={() => setReady(true)}
+            />
+          </CardMedia>
+        </Link>
 
-      {/* Body */}
-      <CardBody className='relative'>
-        {/* Skeleton overlay (whole body) */}
-        {!ready ? (
-          <div className='space-y-3'>
-            <div className='h-5 w-4/5 rounded-md skeleton' />
-            <div className='h-4 w-3/5 rounded-md skeleton' />
-            <div className='flex items-center justify-between pt-1'>
-              <div className='h-3 w-24 rounded-md skeleton' />
-              <div className='h-8 w-20 rounded-full skeleton' />
+        {/* Body */}
+        <CardBody className='relative'>
+          {/* Skeleton overlay (whole body) */}
+          {!ready ? (
+            <div className='space-y-3'>
+              <div className='h-5 w-4/5 rounded-md skeleton' />
+              <div className='h-4 w-3/5 rounded-md skeleton' />
+              <div className='flex items-center justify-between pt-1'>
+                <div className='h-3 w-24 rounded-md skeleton' />
+                <div className='h-8 w-20 rounded-full skeleton' />
+              </div>
+              <div className='h-4 w-28 rounded-md skeleton' />
             </div>
-            <div className='h-4 w-28 rounded-md skeleton' />
-          </div>
-        ) : (
-          <div className='opacity-100 transition-opacity duration-300'>
-            <CardMetaRow className='mb-2'>
-              <CardTitle className='text-[1.15rem] leading-tight'>
+          ) : (
+            <div className='opacity-100 transition-opacity duration-300'>
+            <CardMetaRow className='mb-2 justify-center'>
+              <CardTitle className='leading-tight text-center whitespace-nowrap text-[clamp(1rem,1.1vw,1.15rem)]'>
                 {resolvedTitle}
               </CardTitle>
             </CardMetaRow>
 
-            {resolvedExcerpt ? (
-              <p className='t-card-body clamp-4 mt-2'>{resolvedExcerpt}</p>
+            {subtitle ? (
+              <p className='text-[clamp(0.8rem,0.9vw,0.9rem)] text-[color:var(--paguro-text-muted)] line-clamp-2 text-center'>
+                {subtitle}
+              </p>
             ) : null}
 
-            <div className='mt-3 flex items-center justify-between'>
-              <p className='t-meta'>{meta ?? ''}</p>
-              {pill ? (
-                <CardPill
-                  href={pillHref}
-                  ariaLabel={pillAriaLabel ?? t.openFilter}
-                  className='shrink-0'
-                >
-                  {pill}
-                </CardPill>
-              ) : null}
-            </div>
+            {subtitle && resolvedExcerpt ? (
+              <div className='mx-auto my-3 h-[1.5px] w-10 bg-[var(--paguro-sunset)] opacity-70' />
+            ) : null}
 
-            <Link
-              href={href}
-              className='mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-[color:var(--paguro-link)] hover:text-[color:var(--paguro-link-hover)]'
-            >
-              {t.readMore} <span aria-hidden>➜</span>
-            </Link>
-          </div>
-        )}
-      </CardBody>
-    </Card>
+            {resolvedExcerpt ? (
+              <p className='clamp-4 mt-2 text-[clamp(0.78rem,0.88vw,0.88rem)] text-[color:var(--paguro-text-muted)]'>{resolvedExcerpt}</p>
+            ) : null}
+
+              <div className='mt-3 flex items-center justify-between'>
+                <p className='text-[clamp(0.72rem,0.8vw,0.8rem)] text-[color:var(--paguro-text-meta)]'>{meta ?? ''}</p>
+                {pill ? (
+                  <CardPill
+                    href={pillHref}
+                    ariaLabel={pillAriaLabel ?? t.openFilter}
+                    className='shrink-0'
+                  >
+                    {pill}
+                  </CardPill>
+                ) : null}
+              </div>
+
+              <Link
+                href={href}
+                className='mt-auto inline-flex items-center gap-2 pt-4 text-[clamp(0.82rem,0.9vw,0.9rem)] font-medium text-[color:var(--paguro-link)] hover:text-[color:var(--paguro-link-hover)]'
+              >
+                {t.readMore} <span aria-hidden>➜</span>
+              </Link>
+            </div>
+          )}
+        </CardBody>
+      </Card>
+    </div>
   );
 }

@@ -254,6 +254,20 @@ export default defineType({
     }),
 
     defineField({
+      name: 'subtitleIt',
+      title: 'Subtitle (Italian)',
+      type: 'string',
+      fieldset: 'langIt',
+    }),
+
+    defineField({
+      name: 'subtitleEn',
+      title: 'Subtitle (English)',
+      type: 'string',
+      fieldset: 'langEn',
+    }),
+
+    defineField({
       name: 'coverImage',
       title: 'Cover image',
       type: 'reference',

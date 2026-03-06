@@ -170,74 +170,76 @@ export function DestinationCardClient({
   }, [coverLockOrientation, coverOrientationEffective, mediaAspect, coverOrientation]);
 
   return (
-    <Card>
-      <a
-        href={href}
-        aria-label={`${labels.open}: ${country}`}
-        className='group block cursor-pointer [&_*]:cursor-pointer'
-        target='_blank'
-        rel='noopener noreferrer'
-      >
-        <CardMedia className={`${resolvedMediaAspect} relative`}>
-          <MediaImage
-            src={coverSrc}
-            sanityImage={coverImage ?? undefined}
-            hotspot={coverHotspot ?? null}
-            crop={coverCrop ?? null}
-            alt={country}
-            fill
-            sizes='(max-width: 1024px) 100vw, 33vw'
-            className='object-cover transition-transform duration-300 group-hover:scale-[1.02]'
-            onLoaded={handleLoaded}
-          />
-        </CardMedia>
-      </a>
+    <div className='w-full max-w-[340px] mx-auto'>
+      <Card>
+        <a
+          href={href}
+          aria-label={`${labels.open}: ${country}`}
+          className='group block cursor-pointer [&_*]:cursor-pointer'
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          <CardMedia className={`${resolvedMediaAspect} relative`}>
+            <MediaImage
+              src={coverSrc}
+              sanityImage={coverImage ?? undefined}
+              hotspot={coverHotspot ?? null}
+              crop={coverCrop ?? null}
+              alt={country}
+              fill
+              sizes='(max-width: 1024px) 100vw, 33vw'
+              className='object-cover transition-transform duration-300 group-hover:scale-[1.02]'
+              onLoaded={handleLoaded}
+            />
+          </CardMedia>
+        </a>
 
-      <CardBody>
-        {!ready ? (
-          <div className='space-y-3'>
-            <SkeletonBlock className='h-5 w-3/4 rounded-md' />
+        <CardBody>
+          {!ready ? (
+            <div className='space-y-3'>
+              <SkeletonBlock className='h-5 w-3/4 rounded-md' />
 
-            <div className='flex items-center justify-between'>
-              <SkeletonBlock className='h-3 w-24 rounded-md' />
-              <SkeletonBlock className='h-8 w-20 rounded-full' />
+              <div className='flex items-center justify-between'>
+                <SkeletonBlock className='h-3 w-24 rounded-md' />
+                <SkeletonBlock className='h-8 w-20 rounded-full' />
+              </div>
+
+              <SkeletonBlock className='h-4 w-28 rounded-md' />
             </div>
+          ) : (
+            <>
+              <CardMetaRow className='mb-2'>
+                <CardTitle className='text-[1.15rem] leading-tight'>
+                  {country}
+                </CardTitle>
+              </CardMetaRow>
 
-            <SkeletonBlock className='h-4 w-28 rounded-md' />
-          </div>
-        ) : (
-          <>
-            <CardMetaRow className='mb-2'>
-              <CardTitle className='text-[1.15rem] leading-tight'>
-                {country}
-              </CardTitle>
-            </CardMetaRow>
+              <div className='flex items-center justify-between'>
+                <p className='t-meta'>
+                  {(count === 1 ? labels.videoSingular : labels.videoPlural)}: {count}
+                </p>
 
-            <div className='flex items-center justify-between'>
-              <p className='t-meta'>
-                {(count === 1 ? labels.videoSingular : labels.videoPlural)}: {count}
-              </p>
+                <CardPill
+                  href={effectiveRegionHref}
+                  className='shrink-0'
+                  ariaLabel={`${labels.filter}: ${region}`}
+                >
+                  {region}
+                </CardPill>
+              </div>
 
-              <CardPill
-                href={effectiveRegionHref}
-                className='shrink-0'
-                ariaLabel={`${labels.filter}: ${region}`}
+              <a
+                href={href}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='mt-auto inline-flex cursor-pointer [&_*]:cursor-pointer pointer-events-auto items-center gap-2 pt-4 text-sm font-medium text-[color:var(--paguro-link)] hover:text-[color:var(--paguro-link-hover)]'
               >
-                {region}
-              </CardPill>
-            </div>
-
-            <a
-              href={href}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='mt-auto inline-flex cursor-pointer [&_*]:cursor-pointer pointer-events-auto items-center gap-2 pt-4 text-sm font-medium text-[color:var(--paguro-link)] hover:text-[color:var(--paguro-link-hover)]'
-            >
-              {labels.discover} <span aria-hidden>➜</span>
-            </a>
-          </>
-        )}
-      </CardBody>
-    </Card>
+                {labels.discover} <span aria-hidden>➜</span>
+              </a>
+            </>
+          )}
+        </CardBody>
+      </Card>
+    </div>
   );
 }

@@ -42,6 +42,8 @@ export type BlogPostBySlug = {
   /** Raw bilingual fields from schema */
   titleIt: string;
   titleEn?: string;
+  subtitleIt?: string;
+  subtitleEn?: string;
   excerptIt?: string;
   excerptEn?: string;
 
@@ -63,6 +65,7 @@ export type BlogPostBySlug = {
 
   /** Resolved fields for requested language (with fallback) */
   title: string;
+  subtitle?: string;
   excerpt?: string;
   content: PortableTextValue;
 };
@@ -76,6 +79,8 @@ const POST_BY_SLUG_QUERY = /* groq */ `
 
     titleIt,
     titleEn,
+    subtitleIt,
+    subtitleEn,
     excerptIt,
     excerptEn,
 
@@ -146,6 +151,10 @@ const POST_BY_SLUG_QUERY = /* groq */ `
     "title": select(
       $lang == "en" => coalesce(titleEn, titleIt),
       coalesce(titleIt, titleEn)
+    ),
+    "subtitle": select(
+      $lang == "en" => coalesce(subtitleEn, subtitleIt),
+      coalesce(subtitleIt, subtitleEn)
     ),
     "excerpt": select(
       $lang == "en" => coalesce(excerptEn, excerptIt),
