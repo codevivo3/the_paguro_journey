@@ -2,6 +2,8 @@
 
 import type { ReactNode } from 'react';
 
+import { Analytics } from '@vercel/analytics/react';
+
 import './globals.css';
 
 import {
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body suppressHydrationWarning className='antialiased'>
         {children}
+        <Analytics />
       </body>
     </html>
   );

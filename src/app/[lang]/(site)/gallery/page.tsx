@@ -119,8 +119,8 @@ export default async function GalleryPage({ params }: PageProps) {
           <h1 className='t-page-title'>Gallery</h1>
           <p className='t-page-subtitle'>
             {effectiveLang === 'en'
-              ? 'Just photos. Click to open the full-resolution version.'
-              : 'Solo foto. Clicca per aprire la versione full-res.'}
+              ? 'Click to open the full-resolution version.'
+              : 'Clicca per aprire la versione a risoluzione completa.'}
           </p>
         </header>
 
