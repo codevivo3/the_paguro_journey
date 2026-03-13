@@ -71,9 +71,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 // Keep these as sensible defaults; override per-page where needed.
 // -----------------------------------------------------------------------------
 export const metadata: Metadata = {
-  // NOTE: update this to your production domain once deployed.
-  // This enables correct absolute URLs for OpenGraph/Twitter images.
-  metadataBase: new URL('http://thepagurojourney.com/'),
+  metadataBase: new URL('https://thepagurojourney.com'),
 
   title: {
     default: 'The Paguro Journey',
